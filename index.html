@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lume Gastrobar</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <script src="js/script.js"></script>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <nav class="navbar">
+            <a href="#inicio" class="logo">LUME<span>.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#cardapio">Cardápio</a></li>
+                <li><a href="#reservas">Reservas</a></li>
+                <li><a href="#avaliacoes">Avaliações</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+
+            <button class="cart-button" onclick="abrirCarrinho()">
+                Carrinho (<span id="contador-carrinho">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <!-- APRESENTAÇÃO -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <p class="subtitle">SUA NOITE COMEÇA AQUI</p>
+            <h1>Mais que um jantar,<br>uma experiência.</h1>
+            <p>Sabores especiais, ambiente acolhedor e momentos inesquecíveis.</p>
+            <a href="#cardapio" class="btn">Conheça nosso cardápio</a>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="sobre">
+        <h2>Bem-vindo ao Lume</h2>
+        <p>Um espaço criado para reunir pessoas, proporcionar experiências gastronômicas e transformar momentos simples
+            em noites especiais.</p>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section class="cardapio" id="cardapio">
+        <h2>Nosso Cardápio</h2>
+        <p class="section-description">
+            Descubra os sabores preparados especialmente para você.
+        </p>
+
+        <!-- CATEGORIAS -->
+        <div class="categorias">
+            <button class="categoria ativa" onclick="filtrarProdutos('comidas', this)">
+                Comidas
+            </button>
+
+            <button class="categoria" onclick="filtrarProdutos('nao-alcoolicas', this)">
+                Bebidas não alcoólicas
+            </button>
+
+            <button class="categoria" onclick="filtrarProdutos('alcoolicas', this)">
+                Bebidas alcoólicas
+            </button>
+
+            <button class="categoria" onclick="filtrarProdutos('drinks', this)">
+                Drinks sem álcool
+            </button>
+
+            <button class="categoria" onclick="filtrarProdutos('sobremesas', this)">
+                Sobremesas
+            </button>
+        </div>
+
+        <!-- PRODUTOS -->
+        <div class="produtos" id="lista-produtos"></div>
+
+        <p class="aviso">
+            A categoria de bebidas alcoólicas é destinada apenas para maiores de 18 anos. Por favor solicite o garçom
+            para que a compra seja realizada.
+        </p>
+    </section>
+
+    <!-- PEDIDOS -->
+    <section class="pedidos" id="pedidos">
+        <h2>Faça seu pedido</h2>
+        <p>Escolha como deseja aproveitar sua experiência.</p>
+
+        <div class="opcoes-pedido">
+            <label class="opcao">
+                <input type="radio" name="tipo-pedido" value="Local" checked>
+                <span>Comer no local</span>
+            </label>
+
+            <label class="opcao">
+                <input type="radio" name="tipo-pedido" value="Viagem">
+                <span>Para viagem</span>
+            </label>
+        </div>
+
+        <button class="btn" onclick="finalizarPedido()">
+            Finalizar pedido
+        </button>
+    </section>
+
+    <!-- ATENDIMENTO -->
+    <section class="atendimento">
+        <h2>Precisa de atendimento?</h2>
+        <p>Está em nossa mesa e precisa de ajuda? Solicite um garçom.</p>
+
+        <button class="btn" onclick="solicitarGarcom()">
+            Solicitar garçom
+        </button>
+    </section>
+
+    <!-- RESERVAS -->
+    <section class="reservas" id="reservas">
+        <h2>Reserve sua mesa</h2>
+        <p>Planeje sua noite conosco!</p>
+
+        <form id="form-reserva">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" placeholder="Seu nome" required>
+
+            <label for="data">Data da reserva</label>
+            <input type="date" id="data" required>
+
+            <label for="horario">Horário</label>
+            <input type="time" id="horario" required>
+
+            <label for="pessoas">Quantidade de pessoas</label>
+            <input type="number" id="pessoas" min="1" max="20" required>
+
+            <button type="submit" class="btn">Reservar mesa</button>
+        </form>
+    </section>
+
+    <!-- AVALIAÇÕES -->
+    <section class="avaliacoes" id="avaliacoes">
+        <h2>Conte sua experiência</h2>
+        <p>Sua opinião é importante para nós.</p>
+
+        <form id="form-avaliacao">
+            <label for="avaliador">Seu nome</label>
+            <input type="text" id="avaliador" placeholder="Seu nome" required>
+
+            <label for="nota">Sua avaliação</label>
+            <select id="nota" required>
+                <option value="">Selecione uma nota</option>
+                <option value="5">★★★★★ - Excelente</option>
+                <option value="4">★★★★ - Muito bom</option>
+                <option value="3">★★★ - Bom</option>
+                <option value="2">★★ - Regular</option>
+                <option value="1">★ - Precisa melhorar</option>
+            </select>
+
+            <label for="comentario">Comentário</label>
+            <textarea id="comentario" placeholder="Conte como foi sua experiência..." required></textarea>
+
+            <button type="submit" class="btn">Enviar avaliação</button>
+        </form>
+
+        <div id="lista-avaliacoes"></div>
+    </section>
+
+    <!-- CONTATO -->
+    <footer id="contato">
+        <h2>LUME<span>.</span></h2>
+        <p>Uma experiência para todos os sentidos.</p>
+
+        <div class="contatos">
+            <p>Endereço: Avenida Central, Palmas - TO</p>
+            <p>Telefone: (63) 99999-9999</p>
+            <p>Instagram: @lumegastrobar</p>
+            <p>Horário: Terça a domingo, das 18h às 00h</p>
+        </div>
+
+        <p class="copyright">
+            © 2026 Lume Gastrobar. Projeto acadêmico demonstrativo.
+        </p>
+    </footer>
+
+    <!-- CARRINHO -->
+    <div class="carrinho" id="carrinho">
+        <div class="carrinho-conteudo">
+            <button class="fechar" onclick="fecharCarrinho()">X</button>
+
+            <h2>Seu carrinho</h2>
+
+            <div id="itens-carrinho"></div>
+
+            <h3>Total: R$ <span id="total">0.00</span></h3>
+
+            <button class="btn" onclick="finalizarPedido()">
+                Confirmar pedido
+            </button>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
